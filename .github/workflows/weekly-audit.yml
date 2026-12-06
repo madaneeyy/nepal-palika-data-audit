@@ -1,0 +1,81 @@
+name: Weekly audit
+
+# Re-downloads every source, re-runs the audit and commits the refreshed
+# data/clean/ tables, report/ (AUDIT_REPORT.md + figures) and release/, and
+# checks which planned manual fixes are now live (fixes/fixes_log.csv).
+on:
+  schedule:
+    - cron: "17 3 * * 1"  # Mondays 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      # Raw downloads are not in git. Keep the last good copy so that one source
+      # being down (Overpass, the NSO portal) does not stop the run.
+      - name: Restore raw data
+        uses: actions/cache/restore@v4
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}
+          restore-keys: raw-
+
+      - name: Run audit
+        shell: bash  # -eo pipefail, so a failure is not hidden by tee
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python run_audit.py --download 2>&1 | tee audit.log
+
+      - name: Check planned fixes against the live sources
+        continue-on-error: true
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python -m src.fixes.verify
+
+      - name: Save raw data
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}
+
+      - name: Upload outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-${{ github.run_id }}
+          path: |
+            audit.log
+            data/clean/
+            report/
+            release/
+            fixes/
+          retention-days: 30
+
+      - name: Commit refreshed results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/clean report release fixes/fixes_log.csv data/raw/DAY1_SUMMARY.md data/interim/DAY3_SUMMARY.md
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Weekly audit refresh $(date -u +%F)"
+            git push
+          fi

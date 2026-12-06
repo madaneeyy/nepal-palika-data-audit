@@ -1,0 +1,371 @@
+{
+  "name": "nepal-local-levels-open-data-audit",
+  "title": "Nepal's 753 local levels: linked open data and data-quality findings",
+  "version": "2026.12.06",
+  "created": "2026-12-06T17:41:58+00:00",
+  "licenses": [
+    {
+      "name": "ODbL-1.0",
+      "path": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "title": "Open Data Commons Open Database License 1.0"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenStreetMap contributors",
+      "path": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Wikidata",
+      "path": "https://www.wikidata.org",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Survey Department of Nepal, Nepal COD-AB via OCHA HDX",
+      "path": "https://data.humdata.org/dataset/cod-ab-npl",
+      "license": "CC-BY-IGO-3.0"
+    },
+    {
+      "title": "National Statistics Office of Nepal, National Population and Housing Census 2021",
+      "path": "https://censusresults.nsonepal.gov.np/",
+      "license": "none stated; attribution given"
+    },
+    {
+      "title": "English Wikipedia contributors",
+      "path": "https://en.wikipedia.org",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "resources": [
+    {
+      "name": "palikas",
+      "path": "palikas.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 214020,
+      "hash": "sha256:acb9bd0ea11f8cb78f5fb4e57931c6a41d9de5210799840f4828bd0a02b457df",
+      "schema": {
+        "fields": [
+          {
+            "name": "pcode",
+            "type": "string",
+            "description": "Official local-level code (P-code), e.g. NP0101301",
+            "source": "Survey Department of Nepal, Nepal COD-AB via OCHA HDX",
+            "license": "CC-BY-IGO-3.0"
+          },
+          {
+            "name": "osm_relation",
+            "type": "integer",
+            "description": "OpenStreetMap boundary relation ID (empty for the 4 local levels with no OSM boundary)",
+            "source": "OpenStreetMap contributors",
+            "license": "ODbL-1.0"
+          },
+          {
+            "name": "wikidata_qid",
+            "type": "string",
+            "description": "Linked Wikidata item",
+            "source": "Wikidata",
+            "license": "CC0-1.0"
+          },
+          {
+            "name": "enwiki_title",
+            "type": "string",
+            "description": "English Wikipedia article title (empty if the sitelink redirects elsewhere)",
+            "source": "English Wikipedia contributors",
+            "license": "CC-BY-SA-4.0"
+          },
+          {
+            "name": "name_official",
+            "type": "string",
+            "description": "Official name in the Survey Department register",
+            "source": "Survey Department of Nepal, Nepal COD-AB via OCHA HDX",
+            "license": "CC-BY-IGO-3.0"
+          },
+          {
+            "name": "name_ne",
+            "type": "string",
+            "description": "Nepali name (OSM name:ne, else the Wikidata Nepali label)",
+            "source": "OpenStreetMap contributors",
+            "license": "ODbL-1.0"
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "description": "Official type: rural_municipality, municipality, sub_metropolitan_city, metropolitan_city",
+            "source": "Survey Department of Nepal, Nepal COD-AB via OCHA HDX",
+            "license": "CC-BY-IGO-3.0"
+          },
+          {
+            "name": "district_qid",
+            "type": "string",
+            "description": "Wikidata item of the official district",
+            "source": "Wikidata",
+            "license": "CC0-1.0"
+          },
+          {
+            "name": "district",
+            "type": "string",
+            "description": "District name",
+            "source": "Survey Department of Nepal, Nepal COD-AB via OCHA HDX",
+            "license": "CC-BY-IGO-3.0"
+          },
+          {
+            "name": "province_qid",
+            "type": "string",
+            "description": "Wikidata item of the province",
+            "source": "Wikidata",
+            "license": "CC0-1.0"
+          },
+          {
+            "name": "province",
+            "type": "string",
+            "description": "Province, derived spatially from OSM boundaries",
+            "source": "OpenStreetMap contributors",
+            "license": "ODbL-1.0"
+          },
+          {
+            "name": "wards_official",
+            "type": "integer",
+            "description": "Number of wards, NSO census 2021",
+            "source": "National Statistics Office of Nepal, National Population and Housing Census 2021",
+            "license": "none stated; attribution given"
+          },
+          {
+            "name": "households",
+            "type": "integer",
+            "description": "Households, NSO census 2021",
+            "source": "National Statistics Office of Nepal, National Population and Housing Census 2021",
+            "license": "none stated; attribution given"
+          },
+          {
+            "name": "wards_osm",
+            "type": "integer",
+            "description": "Ward boundaries found in OSM",
+            "source": "OpenStreetMap contributors",
+            "license": "ODbL-1.0"
+          },
+          {
+            "name": "area_km2",
+            "type": "number",
+            "description": "Area of the OSM boundary, km2 (UTM 45N)",
+            "source": "OpenStreetMap contributors",
+            "license": "ODbL-1.0"
+          },
+          {
+            "name": "lat",
+            "type": "number",
+            "description": "Centroid latitude of the OSM boundary",
+            "source": "OpenStreetMap contributors",
+            "license": "ODbL-1.0"
+          },
+          {
+            "name": "lon",
+            "type": "number",
+            "description": "Centroid longitude of the OSM boundary",
+            "source": "OpenStreetMap contributors",
+            "license": "ODbL-1.0"
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "Population (NSO census 2021 for all 753)",
+            "source": "National Statistics Office of Nepal, National Population and Housing Census 2021",
+            "license": "none stated; attribution given"
+          },
+          {
+            "name": "population_year",
+            "type": "integer",
+            "description": "Year of the population figure",
+            "source": "National Statistics Office of Nepal, National Population and Housing Census 2021",
+            "license": "none stated; attribution given"
+          },
+          {
+            "name": "population_source",
+            "type": "string",
+            "description": "Source of the population figure",
+            "source": "National Statistics Office of Nepal, National Population and Housing Census 2021",
+            "license": "none stated; attribution given"
+          },
+          {
+            "name": "link_method",
+            "type": "string",
+            "description": "How the Wikidata item was linked (osm_wikidata_tag, name_same_district, ...)",
+            "source": "This audit (derived)",
+            "license": "ODbL-1.0"
+          },
+          {
+            "name": "link_confidence",
+            "type": "string",
+            "description": "high, or needs_review for fuzzy / cross-district links",
+            "source": "This audit (derived)",
+            "license": "ODbL-1.0"
+          },
+          {
+            "name": "errors_high",
+            "type": "integer",
+            "description": "High-confidence errors found for this local level",
+            "source": "This audit (derived)",
+            "license": "ODbL-1.0"
+          },
+          {
+            "name": "stale_high",
+            "type": "integer",
+            "description": "High-confidence out-of-date values",
+            "source": "This audit (derived)",
+            "license": "ODbL-1.0"
+          },
+          {
+            "name": "gaps_high",
+            "type": "integer",
+            "description": "High-confidence gaps (missing values or references)",
+            "source": "This audit (derived)",
+            "license": "ODbL-1.0"
+          }
+        ],
+        "primaryKey": "pcode"
+      }
+    },
+    {
+      "name": "findings",
+      "path": "findings.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 577739,
+      "hash": "sha256:95341a21d5b074ba9388cd3f78ffdff753d5287ab3cced9bbdb7bf2c2a58dd27",
+      "schema": {
+        "fields": [
+          {
+            "name": "finding_id",
+            "type": "string",
+            "description": "Finding identifier (stable within one audit run only)",
+            "source": "This audit (derived)",
+            "license": "ODbL-1.0"
+          },
+          {
+            "name": "check",
+            "type": "string",
+            "description": "Rule that produced the finding (see src/checks/rules.py)",
+            "source": "This audit (derived)",
+            "license": "ODbL-1.0"
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "Source the finding is about: wikidata, osm or wikipedia",
+            "source": "This audit (derived)",
+            "license": "ODbL-1.0"
+          },
+          {
+            "name": "field",
+            "type": "string",
+            "description": "Field checked (district, population, type, name, wards, ...)",
+            "source": "This audit (derived)",
+            "license": "ODbL-1.0"
+          },
+          {
+            "name": "severity",
+            "type": "string",
+            "description": "error | stale | gap | variant",
+            "source": "This audit (derived)",
+            "license": "ODbL-1.0"
+          },
+          {
+            "name": "cause",
+            "type": "string",
+            "description": "wrong | outdated | naming | missing | duplicate | unclear",
+            "source": "This audit (derived)",
+            "license": "ODbL-1.0"
+          },
+          {
+            "name": "confidence",
+            "type": "string",
+            "description": "high | needs_review; headline numbers use high only",
+            "source": "This audit (derived)",
+            "license": "ODbL-1.0"
+          },
+          {
+            "name": "pcode",
+            "type": "string",
+            "description": "Official local-level code",
+            "source": "Survey Department of Nepal, Nepal COD-AB via OCHA HDX",
+            "license": "CC-BY-IGO-3.0"
+          },
+          {
+            "name": "osm_relation",
+            "type": "integer",
+            "description": "OSM boundary relation ID",
+            "source": "OpenStreetMap contributors",
+            "license": "ODbL-1.0"
+          },
+          {
+            "name": "qid",
+            "type": "string",
+            "description": "Wikidata item concerned",
+            "source": "Wikidata",
+            "license": "CC0-1.0"
+          },
+          {
+            "name": "palika",
+            "type": "string",
+            "description": "Local-level name",
+            "source": "This audit (derived)",
+            "license": "ODbL-1.0"
+          },
+          {
+            "name": "district_qid",
+            "type": "string",
+            "description": "District item",
+            "source": "Wikidata",
+            "license": "CC0-1.0"
+          },
+          {
+            "name": "district_name",
+            "type": "string",
+            "description": "District name",
+            "source": "This audit (derived)",
+            "license": "ODbL-1.0"
+          },
+          {
+            "name": "province_name",
+            "type": "string",
+            "description": "Province name",
+            "source": "This audit (derived)",
+            "license": "ODbL-1.0"
+          },
+          {
+            "name": "palika_type",
+            "type": "string",
+            "description": "Type of local level",
+            "source": "This audit (derived)",
+            "license": "ODbL-1.0"
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "description": "Value found in the source",
+            "source": "This audit (derived)",
+            "license": "ODbL-1.0"
+          },
+          {
+            "name": "expected",
+            "type": "string",
+            "description": "Value expected from the official reference, where there is one",
+            "source": "This audit (derived)",
+            "license": "ODbL-1.0"
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "Explanation",
+            "source": "This audit (derived)",
+            "license": "ODbL-1.0"
+          }
+        ],
+        "primaryKey": "finding_id"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+Q18002954|P131|Q50824791|S854|"https://data.humdata.org/dataset/cod-ab-npl"|S813|+2026-12-06T00:00:00Z/11 /* WD03: per official register (Survey Department of Nepal, COD-AB) */
+Q18002954|P131|Q28588|P582|+2017-00-00T00:00:00Z/9 /* WD03: per official register (Survey Department of Nepal, COD-AB) */
+Q30123743|P131|Q50822475|S854|"https://data.humdata.org/dataset/cod-ab-npl"|S813|+2026-12-06T00:00:00Z/11 /* WD04: per official register (Survey Department of Nepal, COD-AB) */
+Q30123743|P131|Q28588|P582|+2017-00-00T00:00:00Z/9 /* WD04: per official register (Survey Department of Nepal, COD-AB) */
+Q65410500|P131|Q51844688|S854|"https://data.humdata.org/dataset/cod-ab-npl"|S813|+2026-12-06T00:00:00Z/11 /* WD05: per official register (Survey Department of Nepal, COD-AB) */
+Q65410500|P131|Q28612|P582|+2017-00-00T00:00:00Z/9 /* WD05: per official register (Survey Department of Nepal, COD-AB) */
+-Q97167617|P131|Q28448 /* WD06: per official register (Survey Department of Nepal, COD-AB) */
+Q97167617|P131|Q28574|S854|"https://data.humdata.org/dataset/cod-ab-npl"|S813|+2026-12-06T00:00:00Z/11 /* WD06: per official register (Survey Department of Nepal, COD-AB) */
+Q30277233|P131|Q50822475|S854|"https://data.humdata.org/dataset/cod-ab-npl"|S813|+2026-12-06T00:00:00Z/11 /* WD07: per official register (Survey Department of Nepal, COD-AB) */
+Q30277233|P131|Q28588|P582|+2017-00-00T00:00:00Z/9 /* WD07: per official register (Survey Department of Nepal, COD-AB) */
+Q3412638|P131|Q53018063|S854|"https://data.humdata.org/dataset/cod-ab-npl"|S813|+2026-12-06T00:00:00Z/11 /* WD08: per official register (Survey Department of Nepal, COD-AB) */
+Q3412638|P131|Q28612|P582|+2017-00-00T00:00:00Z/9 /* WD08: per official register (Survey Department of Nepal, COD-AB) */
+Q1447290|P31|Q28544871|S854|"https://data.humdata.org/dataset/cod-ab-npl"|S813|+2026-12-06T00:00:00Z/11 /* WD10: per official register (Survey Department of Nepal, COD-AB) */
+Q1447290|P31|Q3492039|P582|+2017-00-00T00:00:00Z/9 /* WD10: per official register (Survey Department of Nepal, COD-AB) */
+Q30277283|P131|Q50822475|S854|"https://data.humdata.org/dataset/cod-ab-npl"|S813|+2026-12-06T00:00:00Z/11 /* WD11: per official register (Survey Department of Nepal, COD-AB) */
+Q30277283|P131|Q28588|P582|+2017-00-00T00:00:00Z/9 /* WD11: per official register (Survey Department of Nepal, COD-AB) */
+-Q2603964|P31|Q29467088 /* WD12: dissolved pre-2017 unit; the palika has its own item */
+Q60765483|P131|Q53018063|S854|"https://data.humdata.org/dataset/cod-ab-npl"|S813|+2026-12-06T00:00:00Z/11 /* WD13: per official register (Survey Department of Nepal, COD-AB) */
+Q60765483|P131|Q28612|P582|+2017-00-00T00:00:00Z/9 /* WD13: per official register (Survey Department of Nepal, COD-AB) */

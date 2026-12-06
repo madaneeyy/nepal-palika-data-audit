@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Raw downloads are large and re-creatable with `python run_day1.py`
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/DAY1_SUMMARY.md
+data/results/*
+!data/results/.gitkeep
+
+# Parsed tables, re-creatable with `python run_day2.py`
+data/interim/*
+!data/interim/.gitkeep
+!data/interim/DAY3_SUMMARY.md

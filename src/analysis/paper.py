@@ -29,6 +29,7 @@ OUT = C.ROOT / "report"
 FIGS = OUT / "paper"
 AUTHOR = "Madan Pandey"
 REPO = "https://github.com/madaneeyy/nepal-palika-data-audit"
+DOI = "10.5281/zenodo.24943845"
 TITLE = "How reliable is open data on Nepal's 753 local governments?"
 SUBTITLE = "A cross-source audit of Wikidata, OpenStreetMap and Wikipedia"
 
@@ -189,7 +190,7 @@ def blocks(N: dict) -> list[tuple]:
               "population, wards). A name that differs from the register may be a recent rename. Findings that "
               "depend on uncertain matches were excluded rather than verified. All sources change daily, so results "
               "describe one snapshot; a weekly scheduled job re-runs the whole audit to keep them current."),
-        ("p", f"<b>Code, data and report:</b> {REPO}. The linked dataset (753 local levels, all findings, per-column "
+        ("p", f"<b>Code, data and report:</b> {REPO} (archived: doi:{DOI}). The linked dataset (753 local levels, all findings, per-column "
               "sources) is released under the Open Database License, with credit to OpenStreetMap contributors, "
               "Wikidata, the Survey Department of Nepal (via OCHA HDX), Nepal's National Statistics Office and "
               "Wikipedia contributors."),

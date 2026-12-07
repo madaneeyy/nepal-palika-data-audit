@@ -42,11 +42,11 @@ I turned the high-confidence errors into a fix plan and made 38 edits by hand, e
 
 - **Vandalism.** The Wikidata item for Gaur municipality had been rewritten on 2 October 2026 as an Indian youth organisation: new label and description, country changed to India, district and coordinates removed. It stayed that way for two months until the audit's name check against the official register flagged it, and I restored it.
 - **False duplicates.** What looked like duplicate items were mostly old village development committees (the units abolished in 2017) that had been given the new municipality's class. 84 items are affected. Merging them, the obvious fix, would have erased the old units, so I changed the matching rule and removed the wrong class instead.
-After a full re-download and re-run, high-confidence errors fell from 111 to 82, and local levels with an error from 101 to 76. 10 planned fixes are left for review because they need local knowledge or a merge decision.
+After a full re-download and re-run, high-confidence errors fell from 111 to 81, and local levels with an error from 101 to 75. 10 planned fixes are left for review because they need local knowledge or a merge decision.
 
 ## Limits
 
 The audit can only call a value wrong where an official reference exists (name, type, district, population, wards). A name that differs from the register may be a recent rename. Findings that depend on uncertain matches were excluded rather than verified. All sources change daily, so results describe one snapshot; a weekly scheduled job re-runs the whole audit to keep them current.
 
-**Code, data and report:** https://github.com/madaneeyy/nepal-palika-data-audit. The linked dataset (753 local levels, all findings, per-column sources) is released under the Open Database License, with credit to OpenStreetMap contributors, Wikidata, the Survey Department of Nepal (via OCHA HDX), Nepal's National Statistics Office and Wikipedia contributors.
+**Code, data and report:** https://github.com/madaneeyy/nepal-palika-data-audit (archived: doi:10.5281/zenodo.24943845). The linked dataset (753 local levels, all findings, per-column sources) is released under the Open Database License, with credit to OpenStreetMap contributors, Wikidata, the Survey Department of Nepal (via OCHA HDX), Nepal's National Statistics Office and Wikipedia contributors.
 

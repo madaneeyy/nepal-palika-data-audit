@@ -1,5 +1,7 @@
 # How reliable is open data on Nepal's 753 local governments?
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24943845.svg)](https://doi.org/10.5281/zenodo.24943845)
+
 **A cross-source audit of Wikidata, OpenStreetMap and Wikipedia against Nepal's official administrative register, with fixes made upstream and a clean dataset released.**
 
 **Read the 2-page report: [report/REPORT.pdf](report/REPORT.pdf)** ([Markdown version](report/REPORT.md)). Built with `python -m src.analysis.paper`.
@@ -94,7 +96,7 @@ Day 1-3 observations:
 - **Fix plan.** `python -m src.fixes.plan` turns high-confidence findings into [fixes/FIX_PLAN.md](fixes/FIX_PLAN.md) (47 fixes: tier 1 = unambiguous, tier 2 = look first). It says what to change, where, and which reference to cite. Nothing is edited automatically: Wikidata, OpenStreetMap and Wikipedia edits are made by hand.
 - **Vandalism found.** Gaur's Wikidata item (Q740050) was vandalised on 2026-10-02: its label and description were replaced by an Indian youth organisation, and its district, coordinates and image were removed. It had stayed that way for two months. The audit's name check against the official register flagged it.
 - **Verification.** `python -m src.fixes.verify` reads the live sources (read-only) and updates [fixes/fixes_log.csv](fixes/fixes_log.csv): the status of each fix and, when it first appears, a link to the revision or changeset. The weekly workflow runs it too.
-- **Result.** 36 fixes were made by hand: all 26 tier-1 fixes (13 Wikidata, 12 OpenStreetMap, 1 Wikipedia) and 10 from tier 2 (6 VDC items with a wrong palika class, 4 Wikipedia types). Two more came later, from the new Nepali-name check (see Learned matching below): Bishrampur's OSM name tags (added to the plan) and Mahalaxmi's (a tier-2 item). All 38 are confirmed live. On a full re-download and re-run, high-confidence errors fell from 111 to 82 and local levels with an error from 101 to 76; the 6 VDC fixes will show up on the next run, once the Wikidata Query Service catches up. 10 tier-2 items are left for review (merges, and values that need research). See [fixes/BEFORE_AFTER.md](fixes/BEFORE_AFTER.md).
+- **Result.** 36 fixes were made by hand: all 26 tier-1 fixes (13 Wikidata, 12 OpenStreetMap, 1 Wikipedia) and 10 from tier 2 (6 VDC items with a wrong palika class, 4 Wikipedia types). Two more came later, from the new Nepali-name check (see Learned matching below): Bishrampur's OSM name tags (added to the plan) and Mahalaxmi's (a tier-2 item). All 38 are confirmed live. On a full re-download and re-run, high-confidence errors fell from 111 to 81 and local levels with an error from 101 to 75; the 6 VDC fixes will show up on the next run, once the Wikidata Query Service catches up. 10 tier-2 items are left for review (merges, and values that need research). See [fixes/BEFORE_AFTER.md](fixes/BEFORE_AFTER.md).
 - **Release.** `python -m src.release.build` writes [release/](release/): `palikas.csv`, `findings.csv`, a Frictionless `datapackage.json` giving each column's source and licence, and a data card. Because it contains OSM-derived data, the release is under ODbL 1.0, with attribution to all sources (see below).
 
 Raw downloads and parsed tables are not committed (`data/raw/`, `data/interim/` are git-ignored); recreate them with `run_day1.py` and `run_day2.py`. The scripts send a descriptive User-Agent and rate-limit their requests. Wikidata edits are made by hand with references; OpenStreetMap is never edited automatically.
@@ -126,4 +128,8 @@ tests/          offline unit tests (no network)
 ```
 
 ## Licence and citation
-Code: [MIT](LICENSE). Dataset in `release/`: ODbL 1.0, with the attributions above. To cite this work, use [CITATION.cff](CITATION.cff) (GitHub's "Cite this repository" button).
+Code: [MIT](LICENSE). Dataset in `release/`: ODbL 1.0, with the attributions above. Archived on Zenodo: [doi:10.5281/zenodo.24943845](https://doi.org/10.5281/zenodo.24943845) (all versions; v1.0.0 is [doi:10.5281/zenodo.24943846](https://doi.org/10.5281/zenodo.24943846)). To cite:
+
+> Pandey, M. (2026). *How reliable is open data on Nepal's 753 local governments? A cross-source audit of Wikidata, OpenStreetMap and Wikipedia* (v1.0.0) [Software and dataset]. Zenodo. https://doi.org/10.5281/zenodo.24943845
+
+[CITATION.cff](CITATION.cff) has the same in machine-readable form (GitHub's "Cite this repository" button).

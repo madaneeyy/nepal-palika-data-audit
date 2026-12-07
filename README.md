@@ -2,6 +2,8 @@
 
 **A cross-source audit of Wikidata, OpenStreetMap and Wikipedia against Nepal's official administrative register, with fixes made upstream and a clean dataset released.**
 
+**Read the 2-page report: [report/REPORT.pdf](report/REPORT.pdf)** ([Markdown version](report/REPORT.md)). Built with `python -m src.analysis.paper`.
+
 Since 2017, Nepal's 753 local governments (palikas) run schools, health posts, local budgets and disaster response. Search engines, apps, researchers and AI models all take their facts about them from three open sources: Wikidata, OpenStreetMap and Wikipedia. These sources disagree, and some records are wrong (for example, Wikidata placed Bijaynagar Rural Municipality in Syangja; it is in Kapilvastu).
 
 ## Research questions

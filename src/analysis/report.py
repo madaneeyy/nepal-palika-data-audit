@@ -73,7 +73,7 @@ def fig_rq1(rq1: pd.DataFrame, path: Path) -> None:
         ax.barh(ys, d.fillna(0), height=h, color=SOURCE_COLOR[src], label=SOURCE_LABEL[src])
         for y, v in zip(ys, d, strict=True):
             if pd.notna(v):
-                ax.text(v + 0.01, y, f"{v:.0%}", va="center", fontsize=7.5, color=INK_2)
+                ax.text(v + 0.01, y, "<1%" if 0 < v < 0.01 else f"{v:.0%}", va="center", fontsize=7.5, color=INK_2)
     ax.set_yticks(range(len(kinds)), kinds)
     ax.invert_yaxis()
     pct_axis(ax)

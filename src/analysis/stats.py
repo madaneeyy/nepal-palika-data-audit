@@ -99,9 +99,10 @@ def holm(pvalues: pd.Series) -> pd.Series:
     return pd.Series(adjusted).reindex(pvalues.index)
 
 
-def load() -> tuple[pd.DataFrame, pd.DataFrame]:
-    palikas = pd.read_csv(C.CLEAN / "palikas.csv", encoding="utf-8")
-    findings = pd.read_csv(C.CLEAN / "findings.csv", encoding="utf-8", dtype=str)
+def load(palikas_csv=None, findings_csv=None) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Current audit by default; pass paths to analyse a snapshot (e.g. the pre-fix baseline)."""
+    palikas = pd.read_csv(palikas_csv or C.CLEAN / "palikas.csv", encoding="utf-8")
+    findings = pd.read_csv(findings_csv or C.CLEAN / "findings.csv", encoding="utf-8", dtype=str)
     high = findings[(findings["confidence"] == "high") & findings["pcode"].notna()]
     for name, (_, pred) in OUTCOMES.items():
         hit = set(high.loc[pred(high), "pcode"])
@@ -159,11 +160,15 @@ def rq3(findings: pd.DataFrame) -> pd.DataFrame:
     return t.reset_index()
 
 
+def analyse(palikas: pd.DataFrame, findings: pd.DataFrame) -> dict[str, pd.DataFrame]:
+    rates, tests = rq2(palikas)
+    return {"rq1_problems": rq1(palikas, findings), "rq2_rates": rates, "rq2_tests": tests,
+            "rq3_causes": rq3(findings)}
+
+
 def run() -> dict[str, pd.DataFrame]:
     palikas, findings = load()
-    rates, tests = rq2(palikas)
-    out = {"rq1_problems": rq1(palikas, findings), "rq2_rates": rates, "rq2_tests": tests,
-           "rq3_causes": rq3(findings)}
+    out = analyse(palikas, findings)
     ANALYSIS.mkdir(parents=True, exist_ok=True)
     for name, df in out.items():
         df.to_csv(ANALYSIS / f"{name}.csv", index=False, encoding="utf-8")

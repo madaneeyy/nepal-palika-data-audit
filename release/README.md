@@ -1,9 +1,9 @@
 # Nepal local levels: linked open data and quality findings
 
-Version 2026.12.06. One row per official local level (palika) of Nepal (753), linked across
+Version 2026.12.07. One row per official local level (palika) of Nepal (753), linked across
 OpenStreetMap, Wikidata and English Wikipedia, with the official register (Survey Department) and
-the 2021 census (National Statistics Office); plus 3,400 data-quality findings
-(3,163 high confidence) from the audit in this repository.
+the 2021 census (National Statistics Office); plus 3,401 data-quality findings
+(3,164 high confidence) from the audit in this repository.
 
 ## Files
 - `palikas.csv`: P-code, OSM relation, Wikidata item, Wikipedia title, official name and type,

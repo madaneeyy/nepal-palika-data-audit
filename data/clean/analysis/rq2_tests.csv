@@ -1,19 +1,19 @@
 factor,outcome,label,chi2,dof,cramers_v,min_expected,p_method,p_value,p_holm,significant_5pct
-province,any_error,at least one error,14.18,6,0.137,8.0,chi-square,0.02770214255344962,0.19391499787414734,False
+province,any_error,at least one error,13.64,6,0.135,8.1,chi-square,0.0338736658665383,0.2371156610657681,False
 province,any_stale,at least one out-of-date value,43.72,6,0.241,26.5,chi-square,8.404282374962013e-08,1.4278416525385702e-06,True
-province,wikidata_problem,Wikidata error or out-of-date value,7.89,6,0.102,10.1,chi-square,0.2460225277129137,0.7794185872577676,False
+province,wikidata_problem,Wikidata error or out-of-date value,7.89,6,0.102,10.1,chi-square,0.2460225277129137,0.9205139929837791,False
 province,wikipedia_problem,Wikipedia error or out-of-date value,43.72,6,0.241,28.1,chi-square,8.39906854434453e-08,1.4278416525385702e-06,True
-province,osm_problem,OSM error or gap (excluding missing wikidata= tags),39.39,6,0.229,6.2,chi-square,6.012409874364024e-07,8.690413772065918e-06,True
+province,osm_problem,OSM error or gap (excluding missing wikidata= tags),38.13,6,0.225,6.3,chi-square,1.0573379705903118e-06,1.4802731588264364e-05,True
 province,wikidata_population_missing,no population on Wikidata,12.73,6,0.13,15.1,chi-square,0.04756834849252512,0.28541009095515074,False
-type_group,any_error,at least one error,12.21,2,0.127,1.7,permutation,0.0058994100589941,0.0471952804719528,True
-type_group,any_stale,at least one out-of-date value,3.38,2,0.067,5.7,chi-square,0.18410279859675582,0.7794185872577676,False
+type_group,any_error,at least one error,11.92,2,0.126,1.7,permutation,0.006899310068993101,0.055194480551944806,False
+type_group,any_stale,at least one out-of-date value,3.38,2,0.067,5.7,chi-square,0.18410279859675582,0.9205139929837791,False
 type_group,wikidata_problem,Wikidata error or out-of-date value,63.32,2,0.29,2.2,permutation,9.999000099990002e-05,0.0011998800119988001,True
 type_group,wikipedia_problem,Wikipedia error or out-of-date value,14.47,2,0.139,6.1,chi-square,0.0007226823968445691,0.006504141571601122,True
-type_group,osm_problem,OSM error or gap (excluding missing wikidata= tags),0.4,2,0.023,1.3,permutation,0.8135186481351865,0.9069880239841637,False
+type_group,osm_problem,OSM error or gap (excluding missing wikidata= tags),0.35,2,0.021,1.4,permutation,0.8780121987801219,0.9869559450849632,False
 type_group,wikidata_population_missing,no population on Wikidata,114.56,2,0.39,3.3,permutation,9.999000099990002e-05,0.0011998800119988001,True
-size,any_error,at least one error,3.72,2,0.07,25.3,chi-square,0.15588371745155352,0.7794185872577676,False
+size,any_error,at least one error,3.15,2,0.065,25.7,chi-square,0.20662969120655497,0.9205139929837791,False
 size,any_stale,at least one out-of-date value,15.01,2,0.141,84.3,chi-square,0.0005496715041683139,0.005496715041683139,True
 size,wikidata_problem,Wikidata error or out-of-date value,26.0,2,0.186,32.0,chi-square,2.257428449851833e-06,2.934656984807383e-05,True
 size,wikipedia_problem,Wikipedia error or out-of-date value,28.72,2,0.195,89.3,chi-square,5.793609181377279e-07,8.690413772065918e-06,True
-size,osm_problem,OSM error or gap (excluding missing wikidata= tags),1.58,2,0.046,19.7,chi-square,0.45349401199208184,0.9069880239841637,False
+size,osm_problem,OSM error or gap (excluding missing wikidata= tags),1.41,2,0.043,20.0,chi-square,0.4934779725424816,0.9869559450849632,False
 size,wikidata_population_missing,no population on Wikidata,44.98,2,0.244,48.0,chi-square,1.7123356557486253e-10,3.0822041803475254e-09,True

@@ -23,6 +23,7 @@ from src.analysis import stats
 from src.common import config as C
 from src.fixes.plan import FIXES
 from src.fixes.verify import LOG
+from src.match.learned import top1, wilson_low
 
 OUT = C.ROOT / "report"
 FIGS = OUT / "paper"
@@ -46,7 +47,10 @@ def numbers() -> dict:
     high = f[f["confidence"] == "high"]
 
     after_f = pd.read_csv(C.CLEAN / "findings.csv", dtype=str)
-    after_p = pd.read_csv(C.CLEAN / "palikas.csv", dtype=str)
+    after_f = after_f[after_f["check"].isin(set(f["check"]))]  # checks added later are not part of before/after
+    after_err = after_f[(after_f["confidence"] == "high") & (after_f["severity"] == "error")]
+    ml = pd.read_csv(C.INTERIM / "ml_vs_rules.csv", dtype={"osm_relation": str})
+    ml_lab = pd.read_csv(C.INTERIM / "ml_candidates.csv", dtype={"osm_relation": str}).dropna(subset=["y"])
     log = pd.read_csv(LOG, dtype=str)
     done = log[log["status"].str.startswith("done")]
     wd_status = pd.read_csv(C.INTERIM / "wikidata_status.csv", dtype=str)
@@ -65,8 +69,16 @@ def numbers() -> dict:
         "vdc_items": int((wd["is_vdc"] == "True").sum()),
         "fixes": len(done), "fix_by": done["platform"].value_counts().to_dict(),
         "err_before": int(((f["confidence"] == "high") & (f["severity"] == "error")).sum()),
-        "err_after": int(((after_f["confidence"] == "high") & (after_f["severity"] == "error")).sum()),
-        "errpal_after": int((pd.to_numeric(after_p["errors_high"]) > 0).sum()),
+        "err_after": len(after_err),
+        "errpal_after": int(after_err["pcode"].nunique()),
+        "ml_units": int(ml_lab["osm_relation"].nunique()),
+        "ml_top1": top1(ml_lab, "p_cv"),
+        "ml_low": wilson_low(round(top1(ml_lab, "p_cv") * ml_lab["osm_relation"].nunique()),
+                             ml_lab["osm_relation"].nunique()),
+        "ml_base": top1(ml_lab.assign(base=ml_lab["sim_best"] + ml_lab["same_district"]), "base"),
+        "ml_disagree": int((ml["qid"].notna() & ml["model_qid"].notna() & (ml["qid"] != ml["model_qid"])).sum()),
+        "ml_exact": int((ml.loc[ml["match_method"] == "name_same_district", "p_rule_link"] >= 0.5).sum()),
+        "ml_exact_n": int((ml["match_method"] == "name_same_district").sum()),
         "left": int((log["status"] == "pending").sum() + (log["status"] == "manual").sum()),
     }
 
@@ -116,7 +128,18 @@ def blocks(N: dict) -> list[tuple]:
               f"fuzzy or cross-district match are marked for review; only the {N['findings_high']:,} high-confidence "
               "findings are used below. Group differences are tested with chi-square tests (permutation tests for "
               "small groups), with Holm correction for the 18 tests. No manual labelling was needed: the official "
-              "sources provide the reference values, and the rules are covered by 85 unit tests."),
+              "sources provide the reference values, and the rules are covered by 91 unit tests."),
+        ("p", f"<b>Checking the matching with machine learning.</b> Because every result depends on the Wikidata "
+              "links, I re-did the matching as a classifier and measured it, again without hand labelling (weak "
+              "supervision): the labels are the links that OSM mappers and Wikidata editors had recorded "
+              f"independently, for {N['ml_units']} local levels. A logistic regression on 21 name, district and type "
+              "features, evaluated by cross-validation grouped by local level, ranked the right item first for "
+              f"{pct(N['ml_top1'])} of them (95% lower bound {N['ml_low']:.1%}), against {N['ml_base']:.1%} for "
+              f"picking the most similar name. It accepts all "
+              f"{N['ml_exact_n']} exact-name links made by the rules and disagrees with them on only "
+              f"{N['ml_disagree']} local levels. Five of those are two items for one palika. In the sixth, "
+              "Bishrampur's OSM boundary carried a neighbouring palika's Nepali name, an error the rules had "
+              "missed; it is now a rule of its own."),
         ("h2", "Results"),
         ("p", f"<b>RQ1 - each source fails differently.</b> Wikidata's problem is coverage and provenance: "
               f"{pct(N['wd_pop_missing'])} of local levels have no population on Wikidata, and {pct(N['wd_untraceable'])} "

@@ -1,8 +1,8 @@
 {
   "name": "nepal-local-levels-open-data-audit",
   "title": "Nepal's 753 local levels: linked open data and data-quality findings",
-  "version": "2026.12.06",
-  "created": "2026-12-06T17:41:58+00:00",
+  "version": "2026.12.07",
+  "created": "2026-12-07T12:35:23+00:00",
   "licenses": [
     {
       "name": "ODbL-1.0",
@@ -45,7 +45,7 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "bytes": 214020,
-      "hash": "sha256:acb9bd0ea11f8cb78f5fb4e57931c6a41d9de5210799840f4828bd0a02b457df",
+      "hash": "sha256:5b65e898f1abdfa9ab8f97169b8caabe6c4a048b15dbdd72e9a13e8918cf78f6",
       "schema": {
         "fields": [
           {
@@ -233,8 +233,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 577739,
-      "hash": "sha256:95341a21d5b074ba9388cd3f78ffdff753d5287ab3cced9bbdb7bf2c2a58dd27",
+      "bytes": 578062,
+      "hash": "sha256:0092dd2ae5d25a800f3d685254bfd9ebe57e02ccebe9428492bd30045239c272",
       "schema": {
         "fields": [
           {

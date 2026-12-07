@@ -88,7 +88,8 @@ def make_context() -> Context:
          "official_type": "municipality", "district_qid": "DR", "district_name": "Rautahat", "qid": "Q4",
          "confidence": "high", "match_method": "osm_wikidata_tag", "wd_label_en": "Rashtriya Yuva Shakti Sangathan",
          "wd_district_qid": "DR", "wd_district_links": "1", "wd_current_types": "municipality",
-         "osm_wikidata_tag": "Q4", "osm_tag_status": "agrees",
+         "osm_wikidata_tag": "Q4", "osm_tag_status": "agrees", "osm_name_ne": "गौर नगरपालिका",
+         "wd_label_ne": "गौर नगरपालिका",
          # a 2021 figure with an extra digit (Bardibas: 707,994 vs 74,361), and OSM missing two wards
          "wp_title": "Gaur, Nepal", "wp_district_qid": "DR", "wp_district_resolved_by": "title",
          "wp_population": "707994", "wp_population_year": "2021", "nso_population": "74361",
@@ -175,3 +176,25 @@ def test_vdc_item_with_palika_class_is_not_a_duplicate():
                                 columns=["qid", "label_en", "looks_dissolved", "current_types", "is_vdc"])
     got = {(f["check"], f["qid"]) for f in check_items(ctx)}
     assert got == {("vdc_item_with_palika_class", "Q30"), ("duplicate_item", "Q32")}
+
+
+def test_osm_nepali_name_of_another_palika_in_the_district():
+    from src.checks.rules import check_osm_name_ne
+
+    ctx = make_context()
+    row = {"district_qid": "DB", "district_name": "Bara", "confidence": "high"}
+    ctx.base = pd.DataFrame([
+        # Bishrampur's boundary carried Karaiyamai's Nepali name
+        {**row, "osm_relation": "10", "official_name": "Bishrampur", "osm_name_ne": "करैयामाई गाउँपालिका",
+         "wd_label_ne": "विश्रामपुर गाउँपालिका"},
+        {**row, "osm_relation": "11", "official_name": "Karaiyamai", "osm_name_ne": "करैयामाई गाउँपालिका",
+         "wd_label_ne": "करैयामाई गाउँपालिका"},
+        # a different Nepali name that is no other palika's: not this check's business
+        {**row, "osm_relation": "12", "official_name": "Pheta", "osm_name_ne": "फेटा", "wd_label_ne": "फेटा गाउँपालिका"},
+        # same name in another district: not flagged
+        {**row, "district_qid": "DX", "osm_relation": "13", "official_name": "Other",
+         "osm_name_ne": "करैयामाई गाउँपालिका", "wd_label_ne": "अर्को गाउँपालिका"},
+    ])
+    got = check_osm_name_ne(ctx)
+    assert [(f["osm_relation"], f["expected"]) for f in got] == [("10", "विश्रामपुर गाउँपालिका")]
+    assert "Karaiyamai" in got[0]["note"]

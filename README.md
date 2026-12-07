@@ -22,7 +22,7 @@ Since 2017, Nepal's 753 local governments (palikas) run schools, health posts, l
 4. fixes high-confidence errors on Wikidata with references, and logs every edit;
 5. publishes a clean, linked dataset, and re-runs the audit weekly in CI.
 
-> Status: **Day 4 of 7 done: 3,032 findings classified.** Summaries: [Day 1](data/raw/DAY1_SUMMARY.md), [Day 3](data/interim/DAY3_SUMMARY.md), [Day 4](data/clean/FINDINGS_SUMMARY.md). Outputs: [findings.csv](data/clean/findings.csv), [palikas.csv](data/clean/palikas.csv).
+> Status: **complete.** 3,401 findings for 753 local levels; 36 fixes made by hand and verified live; dataset released; audit re-run weekly in CI. Read: [2-page report](report/REPORT.pdf), [full audit report](report/AUDIT_REPORT.md), [learned matching](report/ML_MATCHING.md), [before/after](fixes/BEFORE_AFTER.md). Data: [release/](release/).
 
 ## Quick start
 ```bash
@@ -99,17 +99,24 @@ Day 1-3 observations:
 
 Raw downloads and parsed tables are not committed (`data/raw/`, `data/interim/` are git-ignored); recreate them with `run_day1.py` and `run_day2.py`. The scripts send a descriptive User-Agent and rate-limit their requests. Wikidata edits are made by hand with references; OpenStreetMap is never edited automatically.
 
+## Learned matching (machine learning check on the linker)
+`python -m src.match.learned` re-does the OSM boundary <-> Wikidata item matching as a classifier and measures how well that works, without hand labelling. Results: [report/ML_MATCHING.md](report/ML_MATCHING.md).
+- **Weak supervision.** Labels come from independent evidence only: an OSM boundary's `wikidata=` tag or the Wikidata item's own OSM relation ID (P402). Boundaries whose tags this project edited are left out, and no label source is used as a feature. This gives 108 labelled local levels (1,254 candidate pairs).
+- **Candidates and features.** Every palika item in the unit's district, plus similarly named items elsewhere. 21 features: name similarity in Latin and Devanagari script, rank and margin within the district, district and type agreement, item completeness. A former-VDC item is not a candidate when a same-named non-VDC item exists in the district: many OSM tags still point at the old VDC item, and leaving them in taught the model to prefer it.
+- **Evaluation.** 5-fold cross-validation grouped by local level. A logistic regression ranks the right item first for 108 of 108 labelled units (95% lower bound 96.6%), against 95.4% for the most similar name in the district; gradient boosting does no better. With so few labels a perfect score is weak evidence on its own, and tagged boundaries may be easier than average. The model also gives p >= 0.5 to all 570 exact same-district name links made by the rules.
+- **What it found.** The model and the rules disagree on 6 of 747 local levels: in 5, two Wikidata items describe the same palika (4 of them already flagged as duplicates or VDC conflations; Swamikartik Khapar was not). In the sixth, Bishrampur's OSM boundary carried the Nepali name of the neighbouring Karaiyamai (करैयामाई गाउँपालिका), an error no rule caught. It is now a rule (`osm_name_ne_of_other_palika`), which finds exactly that one case.
+
 ## Repository layout
 ```
 src/common/     config (paths, endpoints, Wikidata class IDs), polite HTTP session, UTF-8 IO
 src/ingest/     Day 1: wikidata.py, osm.py, wikipedia.py, summary.py
 src/transform/  Day 2: text.py (names, types), wikitext.py (infoboxes), districts.py (resolver),
                 parse_osm.py, parse_wikidata.py, parse_wikipedia.py
-src/match/      Day 3: link.py (OSM boundary <-> Wikidata item)
+src/match/      Day 3: link.py (OSM boundary <-> Wikidata item); learned.py (weakly supervised matcher)
 src/checks/     Day 4: rules.py (one function per rule), run.py (findings + clean table)
 src/analysis/   Day 5: stats.py (rates, Wilson intervals, chi-square / permutation tests, Holm),
                 report.py (figures + report/AUDIT_REPORT.md, regenerated on every run)
-report/         AUDIT_REPORT.md and figures/ (generated)
+report/         AUDIT_REPORT.md, ML_MATCHING.md and figures/ (generated)
 .github/        ci.yml (lint + tests), weekly-audit.yml (Monday re-download, re-run, verify fixes, commit results)
 src/fixes/      Day 6: plan.py (fix plan from findings), verify.py (checks live sources, keeps fixes_log.csv)
 src/release/    Day 6: build.py (release/ with datapackage.json and data card)

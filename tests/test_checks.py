@@ -186,7 +186,10 @@ def test_osm_nepali_name_of_another_palika_in_the_district():
     ctx.base = pd.DataFrame([
         # Bishrampur's boundary carried Karaiyamai's Nepali name
         {**row, "osm_relation": "10", "official_name": "Bishrampur", "osm_name_ne": "करैयामाई गाउँपालिका",
-         "wd_label_ne": "विश्रामपुर गाउँपालिका"},
+         "osm_name_tag": "करैयामाई गाउँपालिका", "wd_label_ne": "विश्रामपुर गाउँपालिका"},
+        # name= in Latin script is not compared
+        {**row, "osm_relation": "14", "official_name": "Devtal", "osm_name_tag": "Karaiyamai",
+         "wd_label_ne": "देवताल गाउँपालिका"},
         {**row, "osm_relation": "11", "official_name": "Karaiyamai", "osm_name_ne": "करैयामाई गाउँपालिका",
          "wd_label_ne": "करैयामाई गाउँपालिका"},
         # a different Nepali name that is no other palika's: not this check's business
@@ -196,5 +199,6 @@ def test_osm_nepali_name_of_another_palika_in_the_district():
          "osm_name_ne": "करैयामाई गाउँपालिका", "wd_label_ne": "अर्को गाउँपालिका"},
     ])
     got = check_osm_name_ne(ctx)
-    assert [(f["osm_relation"], f["expected"]) for f in got] == [("10", "विश्रामपुर गाउँपालिका")]
+    assert [(f["osm_relation"], f["field"]) for f in got] == [("10", "name:ne"), ("10", "name")]
+    assert {f["expected"] for f in got} == {"विश्रामपुर गाउँपालिका"}
     assert "Karaiyamai" in got[0]["note"]

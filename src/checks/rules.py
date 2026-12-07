@@ -33,6 +33,7 @@ PROVINCE_NUMBERS = {  # pre-2022 numbered names -> current names
     "1": "Koshi", "2": "Madhesh", "3": "Bagmati", "4": "Gandaki",
     "5": "Lumbini", "6": "Karnali", "7": "Sudurpashchim",
 }
+DEVANAGARI = re.compile(r"[ऀ-ॿ]")
 REF_RANK = {"sourced": 2, "imported": 1, "none": 0}
 
 
@@ -435,24 +436,32 @@ def check_references(ctx: Context) -> list[dict]:
 
 
 def check_osm_name_ne(ctx: Context) -> list[dict]:
-    """OSM's Nepali name (name:ne) is the Nepali name of another local level in the same district,
-    and not this one's. Found by the learned matcher (src/match/learned.py): Bishrampur's
-    boundary carried Karaiyamai's Nepali name. The Nepali names come from the linked Wikidata
-    items, so the check only runs where both links are high confidence."""
+    """An OSM Nepali name (name:ne, or name= when it is in Devanagari) is the Nepali name of
+    another local level in the same district, and not this one's. Found by the learned matcher
+    (src/match/learned.py): Bishrampur's boundary carried Karaiyamai's Nepali name in both tags.
+    The Nepali names come from the linked Wikidata items, so the check only runs where the links
+    are high confidence."""
     out = []
-    b = ctx.base[ctx.base["osm_name_ne"].notna() & ctx.base["wd_label_ne"].notna() & (ctx.base["confidence"] == "high")]
-    b = b.assign(osm_ne=b["osm_name_ne"].map(nepali_key), wd_ne=b["wd_label_ne"].map(nepali_key))
+    base = ctx.base.copy()
+    if "osm_name_tag" not in base:
+        base["osm_name_tag"] = None
+    b = base[base["wd_label_ne"].notna() & (base["confidence"] == "high")]
+    b = b.assign(wd_ne=b["wd_label_ne"].map(nepali_key))
     for _, district in b.groupby("district_qid"):
         owner = {}
         for rel, k in zip(district["osm_relation"], district["wd_ne"], strict=True):
             owner.setdefault(k, set()).add(rel)
         for _, r in district.iterrows():
-            others = owner.get(r["osm_ne"], set()) - {r["osm_relation"]}
-            if r["osm_ne"] and r["osm_ne"] != r["wd_ne"] and len(others) == 1:
-                other = district[district["osm_relation"] == next(iter(others))].iloc[0]
-                out.append(finding(r, "osm_name_ne_of_other_palika", "osm", "error", "wrong", "high",
-                                   field_="name:ne", value=r["osm_name_ne"], expected=r["wd_label_ne"],
-                                   note=f"is the Nepali name of {other['official_name']} in the same district"))
+            for field_, col in (("name:ne", "osm_name_ne"), ("name", "osm_name_tag")):
+                if not isinstance(r.get(col), str) or not DEVANAGARI.search(r[col]):
+                    continue
+                k = nepali_key(r[col])
+                others = owner.get(k, set()) - {r["osm_relation"]}
+                if k and k != r["wd_ne"] and len(others) == 1:
+                    other = district[district["osm_relation"] == next(iter(others))].iloc[0]
+                    out.append(finding(r, "osm_name_ne_of_other_palika", "osm", "error", "wrong", "high",
+                                       field_=field_, value=r[col], expected=r["wd_label_ne"],
+                                       note=f"is the Nepali name of {other['official_name']} in the same district"))
     return out
 
 

@@ -97,7 +97,8 @@ Rules: Wikidata edits always carry a reference; OpenStreetMap edits are manual, 
 ### OpenStreetMap (4)
 
 - [ ] **OSM13** [Mahalaxmi](https://www.openstreetmap.org/relation/10535035) (`relation/10535035`): name tags say metropolitan city; official type is municipality.  
-  Check name, name:en and name:ne against the official name: Mahalaxmi (municipality); correct the type word or the whole name.
+  Check name, name:en and name:ne against the official name: Mahalaxmi (municipality); correct the type word or the whole name.  
+  *Update:* only name= is wrong: it holds Lalitpur's Nepali name. Set name=महालक्ष्मी नगरपालिका.
 - [ ] **OSM14** [Marma](https://www.openstreetmap.org/relation/10468410) (`relation/10468410`): name tags say municipality; official type is rural municipality.  
   Check name, name:en and name:ne against the official name: Marma (rural municipality); correct the type word or the whole name.
 - [ ] **OSM15** [Musikot](https://www.openstreetmap.org/relation/10512633) (`relation/10512633`): wikidata=Q13184978 points to not a palika item; no matching palika item found.  
@@ -119,3 +120,8 @@ Rules: Wikidata edits always carry a reference; OpenStreetMap edits are manual, 
   Correct the type in the infobox and lead, citing the official list.
 - [ ] **WP07** [Pokhara](https://en.wikipedia.org/wiki/Pokhara) (`Pokhara`): population 600,051; NSO census 2021: 513,504.  
   Replace with 513,504 (2021) and cite the census: {{cite web |url=https://censusresults.nsonepal.gov.np/ |title=National Population and Housing Census 2021 |publisher=National Statistics Office, Nepal}}. If the article's figure refers to something else (e.g. a metro area), label it instead.
+
+## Added after the plan was frozen
+
+- [x] **OSM17** [Bishrampur](https://www.openstreetmap.org/relation/10529073) (`relation/10529073`): name and name:ne carried the Nepali name of neighbouring Karaiyamai. Found by the learned matcher (`src/match/learned.py`), now the rule `osm_name_ne_of_other_palika`.  
+  Set name and name:ne to विश्रामपुर गाउँपालिका.

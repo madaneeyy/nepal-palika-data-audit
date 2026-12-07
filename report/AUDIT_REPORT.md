@@ -2,7 +2,7 @@
 
 *A cross-source audit of Wikidata, OpenStreetMap and Wikipedia against the official register (Survey Department, via HDX COD-AB) and the 2021 census (National Statistics Office).*
 
-Generated automatically by `python -m src.analysis.report` on 2026-12-07 12:35 UTC. Every number below is recomputed from the data on each run. Only **high-confidence** findings are counted; findings that depend on a fuzzy or cross-district match are kept in `data/clean/findings.csv` as `needs_review` and left out.
+Generated automatically by `python -m src.analysis.report` on 2026-12-07 12:50 UTC. Every number below is recomputed from the data on each run. Only **high-confidence** findings are counted; findings that depend on a fuzzy or cross-district match are kept in `data/clean/findings.csv` as `needs_review` and left out.
 
 ## Key numbers
 
@@ -12,7 +12,7 @@ Generated automatically by `python -m src.analysis.report` on 2026-12-07 12:35 U
 - Wikidata has no population for **81%** of local levels, and **90%** have a district or population statement with no reference, or one that only says "imported from Wikipedia".
 - Wikipedia is out of date for **61%** of local levels (mostly 2011 census figures, or pre-2018 province names).
 - OpenStreetMap contradicts the official references for **7.3%**.
-- Of 988 disagreements, **63%** are out-of-date values, **29%** are spelling or naming differences, and **1%** are plainly wrong.
+- Of 990 disagreements, **63%** are out-of-date values, **29%** are spelling or naming differences, and **2%** are plainly wrong.
 
 ## RQ1. How common is each kind of problem, per source?
 
@@ -80,7 +80,7 @@ What the tests say:
 
 | source | outdated | naming | wrong | duplicate | unclear | total |
 |---|---|---|---|---|---|---|
-| OpenStreetMap | 0 | 119 | 11 | 0 | 14 | 144 |
+| OpenStreetMap | 0 | 119 | 13 | 0 | 14 | 146 |
 | Wikidata | 73 | 89 | 1 | 3 | 19 | 185 |
 | Wikipedia | 548 | 82 | 2 | 0 | 27 | 659 |
 
@@ -95,7 +95,7 @@ Most disagreement is benign in origin: out-of-date census figures and transliter
 | vdc_item_with_palika_class | wikidata | Ajayameru | Dadeldhura | Q3427639 | palika item is Q98768998 |
 | duplicate_item | wikidata | Chauri Deurali | Kavrepalanchok | Q104879002 | merge with Q30301503 |
 | osm_wrong_wikidata_tag | osm | Nagarain | Dhanusha | Q6958552 |  |
-| osm_name_ne_of_other_palika | osm | Bishrampur | Bara | करैयामाई गाउँपालिका | विश्रामपुर गाउँपालिका |
+| osm_name_ne_of_other_palika | osm | Mahalaxmi | Lalitpur | ललितपुर महानगरपालिका | महालक्ष्मी नगरपालिका |
 | type_conflict | osm | Marma | Darchula District (Nepal) | municipality | rural_municipality |
 | ward_count_differs_from_official | wikipedia | Manebhanjyang | Okhaldhunga | 10 | 9 |
 | ward_count_differs_from_official | osm | Gulariya | Bardiya | 13 | 12 |

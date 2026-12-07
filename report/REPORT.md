@@ -38,11 +38,11 @@ Every record is linked to the 753 units of the official register: OSM boundaries
 
 ## From audit to fixes
 
-I turned the high-confidence errors into a fix plan and made 36 edits by hand, each with a reference: 19 on Wikidata, 12 on OSM and 5 on Wikipedia. A script confirms each edit on the live sites and logs a link to it. Two findings came out of this step:
+I turned the high-confidence errors into a fix plan and made 38 edits by hand, each with a reference: 19 on Wikidata, 14 on OSM and 5 on Wikipedia. A script confirms each edit on the live sites and logs a link to it. Two findings came out of this step:
 
 - **Vandalism.** The Wikidata item for Gaur municipality had been rewritten on 2 October 2026 as an Indian youth organisation: new label and description, country changed to India, district and coordinates removed. It stayed that way for two months until the audit's name check against the official register flagged it, and I restored it.
 - **False duplicates.** What looked like duplicate items were mostly old village development committees (the units abolished in 2017) that had been given the new municipality's class. 84 items are affected. Merging them, the obvious fix, would have erased the old units, so I changed the matching rule and removed the wrong class instead.
-After a full re-download and re-run, high-confidence errors fell from 111 to 82, and local levels with an error from 101 to 76. 11 planned fixes are left for review because they need local knowledge or a merge decision.
+After a full re-download and re-run, high-confidence errors fell from 111 to 82, and local levels with an error from 101 to 76. 10 planned fixes are left for review because they need local knowledge or a merge decision.
 
 ## Limits
 

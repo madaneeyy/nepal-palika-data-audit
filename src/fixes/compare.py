@@ -6,7 +6,8 @@ after:  data/clean/findings.csv, data/clean/palikas.csv (after `run_audit.py --d
 Findings are matched on (check, source, pcode, qid, osm_relation, value), not on finding_id,
 which is only stable within one run. A planned fix counts as confirmed by the audit when its
 finding is gone from the re-run. Other changes (edits by other people, new data) are reported
-separately, so the effect of our edits is not overstated.
+separately, so the effect of our edits is not overstated. Checks added after the snapshot
+are left out of the comparison.
 
 Output: fixes/BEFORE_AFTER.md
 Run:    python -m src.fixes.compare
@@ -40,9 +41,13 @@ def headline(palikas: pd.DataFrame, findings: pd.DataFrame) -> dict[str, int]:
 
 def main() -> None:
     before = keyed(pd.read_csv(FIXES / "findings_before.csv", dtype=str))
-    after = keyed(pd.read_csv(C.CLEAN / "findings.csv", dtype=str))
+    after_all = keyed(pd.read_csv(C.CLEAN / "findings.csv", dtype=str))
+    after = after_all[after_all["check"].isin(set(before["check"]))]  # later checks are not part of before/after
     h_before = headline(pd.read_csv(FIXES / "palikas_before.csv", dtype=str), before)
     h_after = headline(pd.read_csv(C.CLEAN / "palikas.csv", dtype=str), after)
+    err = after_all[(after_all["confidence"] == "high") & (after_all["severity"] == "error")]
+    only_new = set(err["pcode"]) - set(err.loc[err["check"].isin(set(before["check"])), "pcode"])
+    h_after["palikas with at least one error"] -= len(only_new)
 
     plan = pd.read_csv(PLAN, dtype=str)
     log = pd.read_csv(LOG, dtype=str)

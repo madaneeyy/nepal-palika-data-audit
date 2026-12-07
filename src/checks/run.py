@@ -24,8 +24,9 @@ def build_base() -> pd.DataFrame:
     links = read(C.INTERIM / "palika_links.csv")
     osm = read(C.INTERIM / "osm_palikas.csv")[
         ["osm_relation", "ward_count", "ward_count_method", "ward_max", "type_from_ne", "type_from_en",
-         "area_km2", "lat", "lon"]]
+         "area_km2", "lat", "lon", "name"]]
     osm = osm.rename(columns={c: f"osm_{c}" for c in osm.columns if c != "osm_relation"})
+    osm = osm.rename(columns={"osm_name": "osm_name_tag"})  # raw name=; links' osm_name is the Latin name
     wd = read(C.INTERIM / "wikidata_palikas.csv")[
         ["qid", "current_types", "type_from_ne", "district_links", "noncanonical_district_links",
          "population", "population_date", "n_sitelinks"]]

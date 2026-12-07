@@ -124,3 +124,6 @@ fixes/          FIX_PLAN.md, fix_plan.csv (frozen), fixes_log.csv
 release/        the published dataset (ODbL 1.0)
 tests/          offline unit tests (no network)
 ```
+
+## Licence and citation
+Code: [MIT](LICENSE). Dataset in `release/`: ODbL 1.0, with the attributions above. To cite this work, use [CITATION.cff](CITATION.cff) (GitHub's "Cite this repository" button).

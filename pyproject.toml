@@ -1,6 +1,6 @@
 [project]
 name = "nepal-palika-data-audit"
-version = "0.1.0"
+version = "1.0.0"
 description = "How reliable is open data on Nepal's 753 local governments? A cross-source audit of Wikidata, OpenStreetMap and Wikipedia"
 requires-python = ">=3.11"
 

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software or dataset, please cite it as below."
+title: "How reliable is open data on Nepal's 753 local governments? A cross-source audit of Wikidata, OpenStreetMap and Wikipedia"
+type: software
+authors:
+  - family-names: Pandey
+    given-names: Madan
+repository-code: "https://github.com/madaneeyy/nepal-palika-data-audit"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-07
+keywords:
+  - open data
+  - data quality
+  - Wikidata
+  - OpenStreetMap
+  - Wikipedia
+  - Nepal
+  - local government
+  - entity matching
+  - weak supervision

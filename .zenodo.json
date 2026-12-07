@@ -1,0 +1,13 @@
+{
+  "title": "How reliable is open data on Nepal's 753 local governments? A cross-source audit of Wikidata, OpenStreetMap and Wikipedia",
+  "upload_type": "software",
+  "description": "<p>A reproducible audit of open data on Nepal's 753 local governments (palikas). Records from Wikidata, OpenStreetMap and English Wikipedia are linked to the official administrative register (Survey Department of Nepal, COD-AB via OCHA HDX) and the 2021 census (National Statistics Office), and checked by rules that give each finding a severity, cause and confidence. Includes statistical analysis by province, type and size; a weakly supervised entity matcher evaluated by grouped cross-validation; a log of the corrections made by hand at the sources, verified on the live sites; and the linked dataset.</p><p>Licences: source code under MIT. The dataset in <code>release/</code> is under the Open Database License (ODbL) 1.0, with attribution to OpenStreetMap contributors, Wikidata, the Survey Department of Nepal (via OCHA HDX), Nepal's National Statistics Office and Wikipedia contributors.</p>",
+  "creators": [
+    {"name": "Pandey, Madan"}
+  ],
+  "license": "MIT",
+  "keywords": ["open data", "data quality", "Wikidata", "OpenStreetMap", "Wikipedia", "Nepal", "local government", "entity matching", "weak supervision"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/madaneeyy/nepal-palika-data-audit", "relation": "isSupplementTo", "scheme": "url"}
+  ]
+}

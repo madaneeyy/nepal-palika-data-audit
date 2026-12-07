@@ -1,4 +1,4 @@
-# Day 1 data summary (2026-12-06)
+# Day 1 data summary (2026-12-07)
 
 | Source | Measure | Count | Expected |
 |---|---|---:|---:|

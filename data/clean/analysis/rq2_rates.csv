@@ -1,10 +1,10 @@
 factor,level,outcome,label,n,k,rate,ci_low,ci_high
-province,Bagamati,any_error,at least one error,119,7,0.0588,0.0288,0.1165
+province,Bagamati,any_error,at least one error,119,6,0.0504,0.0233,0.1056
 province,Gandaki,any_error,at least one error,85,7,0.0824,0.0405,0.1604
 province,Karnali,any_error,at least one error,79,5,0.0633,0.0273,0.1397
 province,Koshi,any_error,at least one error,137,13,0.0949,0.0563,0.1556
 province,Lumbini,any_error,at least one error,109,18,0.1651,0.1071,0.246
-province,Madhesh,any_error,at least one error,136,12,0.0882,0.0512,0.1479
+province,Madhesh,any_error,at least one error,136,11,0.0809,0.0458,0.139
 province,Sudurpashchim,any_error,at least one error,88,15,0.1705,0.1061,0.2624
 province,Bagamati,any_stale,at least one out-of-date value,119,80,0.6723,0.5837,0.7501
 province,Gandaki,any_stale,at least one out-of-date value,85,42,0.4941,0.3904,0.5983
@@ -27,12 +27,12 @@ province,Koshi,wikipedia_problem,Wikipedia error or out-of-date value,137,103,0.
 province,Lumbini,wikipedia_problem,Wikipedia error or out-of-date value,109,51,0.4679,0.3769,0.5611
 province,Madhesh,wikipedia_problem,Wikipedia error or out-of-date value,136,101,0.7426,0.6632,0.8087
 province,Sudurpashchim,wikipedia_problem,Wikipedia error or out-of-date value,88,65,0.7386,0.6382,0.8191
-province,Bagamati,osm_problem,OSM error or gap (excluding missing wikidata= tags),119,4,0.0336,0.0131,0.0832
+province,Bagamati,osm_problem,OSM error or gap (excluding missing wikidata= tags),119,3,0.0252,0.0086,0.0715
 province,Gandaki,osm_problem,OSM error or gap (excluding missing wikidata= tags),85,4,0.0471,0.0185,0.1148
 province,Karnali,osm_problem,OSM error or gap (excluding missing wikidata= tags),79,5,0.0633,0.0273,0.1397
 province,Koshi,osm_problem,OSM error or gap (excluding missing wikidata= tags),137,6,0.0438,0.0202,0.0923
 province,Lumbini,osm_problem,OSM error or gap (excluding missing wikidata= tags),109,24,0.2202,0.1527,0.3068
-province,Madhesh,osm_problem,OSM error or gap (excluding missing wikidata= tags),136,8,0.0588,0.0301,0.1118
+province,Madhesh,osm_problem,OSM error or gap (excluding missing wikidata= tags),136,7,0.0515,0.0252,0.1024
 province,Sudurpashchim,osm_problem,OSM error or gap (excluding missing wikidata= tags),88,9,0.1023,0.0547,0.1831
 province,Bagamati,wikidata_population_missing,no population on Wikidata,119,91,0.7647,0.681,0.8319
 province,Gandaki,wikidata_population_missing,no population on Wikidata,85,69,0.8118,0.7159,0.8807
@@ -42,8 +42,8 @@ province,Lumbini,wikidata_population_missing,no population on Wikidata,109,84,0.
 province,Madhesh,wikidata_population_missing,no population on Wikidata,136,102,0.75,0.671,0.8152
 province,Sudurpashchim,wikidata_population_missing,no population on Wikidata,88,74,0.8409,0.7505,0.9028
 type_group,city (metro + sub-metro),any_error,at least one error,17,6,0.3529,0.1731,0.587
-type_group,municipality,any_error,at least one error,276,27,0.0978,0.0681,0.1386
-type_group,rural municipality,any_error,at least one error,460,44,0.0957,0.072,0.126
+type_group,municipality,any_error,at least one error,276,26,0.0942,0.0651,0.1344
+type_group,rural municipality,any_error,at least one error,460,43,0.0935,0.0701,0.1235
 type_group,city (metro + sub-metro),any_stale,at least one out-of-date value,17,11,0.6471,0.413,0.8269
 type_group,municipality,any_stale,at least one out-of-date value,276,172,0.6232,0.5647,0.6783
 type_group,rural municipality,any_stale,at least one out-of-date value,460,317,0.6891,0.6454,0.7297
@@ -54,14 +54,14 @@ type_group,city (metro + sub-metro),wikipedia_problem,Wikipedia error or out-of-
 type_group,municipality,wikipedia_problem,Wikipedia error or out-of-date value,276,159,0.5761,0.5171,0.633
 type_group,rural municipality,wikipedia_problem,Wikipedia error or out-of-date value,460,319,0.6935,0.6499,0.7339
 type_group,city (metro + sub-metro),osm_problem,OSM error or gap (excluding missing wikidata= tags),17,2,0.1176,0.0329,0.3434
-type_group,municipality,osm_problem,OSM error or gap (excluding missing wikidata= tags),276,22,0.0797,0.0532,0.1177
-type_group,rural municipality,osm_problem,OSM error or gap (excluding missing wikidata= tags),460,36,0.0783,0.0571,0.1064
+type_group,municipality,osm_problem,OSM error or gap (excluding missing wikidata= tags),276,21,0.0761,0.0503,0.1135
+type_group,rural municipality,osm_problem,OSM error or gap (excluding missing wikidata= tags),460,35,0.0761,0.0552,0.104
 type_group,city (metro + sub-metro),wikidata_population_missing,no population on Wikidata,17,1,0.0588,0.0105,0.2698
 type_group,municipality,wikidata_population_missing,no population on Wikidata,276,191,0.692,0.6352,0.7435
 type_group,rural municipality,wikidata_population_missing,no population on Wikidata,460,417,0.9065,0.8765,0.9299
 size,small third,any_error,at least one error,251,25,0.0996,0.0684,0.1429
-size,middle third,any_error,at least one error,251,20,0.0797,0.0522,0.1199
-size,large third,any_error,at least one error,251,32,0.1275,0.0918,0.1744
+size,middle third,any_error,at least one error,251,19,0.0757,0.049,0.1152
+size,large third,any_error,at least one error,251,31,0.1235,0.0884,0.17
 size,small third,any_stale,at least one out-of-date value,251,167,0.6653,0.6049,0.7208
 size,middle third,any_stale,at least one out-of-date value,251,187,0.745,0.6877,0.795
 size,large third,any_stale,at least one out-of-date value,251,146,0.5817,0.5199,0.641
@@ -72,8 +72,8 @@ size,small third,wikipedia_problem,Wikipedia error or out-of-date value,251,166,
 size,middle third,wikipedia_problem,Wikipedia error or out-of-date value,251,188,0.749,0.6919,0.7986
 size,large third,wikipedia_problem,Wikipedia error or out-of-date value,251,131,0.5219,0.4603,0.5829
 size,small third,osm_problem,OSM error or gap (excluding missing wikidata= tags),251,17,0.0677,0.0427,0.1058
-size,middle third,osm_problem,OSM error or gap (excluding missing wikidata= tags),251,19,0.0757,0.049,0.1152
-size,large third,osm_problem,OSM error or gap (excluding missing wikidata= tags),251,24,0.0956,0.0651,0.1383
+size,middle third,osm_problem,OSM error or gap (excluding missing wikidata= tags),251,18,0.0717,0.0458,0.1105
+size,large third,osm_problem,OSM error or gap (excluding missing wikidata= tags),251,23,0.0916,0.0618,0.1337
 size,small third,wikidata_population_missing,no population on Wikidata,251,227,0.9044,0.8617,0.9349
 size,middle third,wikidata_population_missing,no population on Wikidata,251,212,0.8446,0.7946,0.8842
 size,large third,wikidata_population_missing,no population on Wikidata,251,170,0.6773,0.6172,0.7321

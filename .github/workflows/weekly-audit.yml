@@ -70,8 +70,8 @@ jobs:
 
       - name: Commit refreshed results
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "madaneeyy"
+          git config user.email "191549063+madaneeyy@users.noreply.github.com"
           git add data/clean report release fixes/fixes_log.csv data/raw/DAY1_SUMMARY.md data/interim/DAY3_SUMMARY.md
           if git diff --cached --quiet; then
             echo "No changes"

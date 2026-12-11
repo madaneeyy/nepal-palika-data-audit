@@ -21,7 +21,7 @@ Since 2017, Nepal's 753 local governments (palikas) run schools, health posts, l
 1. cross-checks the three sources for every palika (duplicates, obsolete pre-2017 items, missing items, district/province conflicts, type, ward count, population, references);
 2. classifies every finding by severity, cause (outdated / naming / wrong / missing) and confidence;
 3. compares error rates across provinces and palika types;
-4. fixes high-confidence errors on Wikidata with references, and logs every edit;
+4. fixes high-confidence errors at the source and logs every edit with a link (10 of 38 cite the official register);
 5. publishes a clean, linked dataset, and re-runs the audit weekly in CI.
 
 > Status: **complete.** 3,403 findings for 753 local levels; 38 fixes made by hand and verified live; dataset released; audit re-run weekly in CI. Read: [2-page report](report/REPORT.pdf), [full audit report](report/AUDIT_REPORT.md), [learned matching](report/ML_MATCHING.md), [before/after](fixes/BEFORE_AFTER.md). Data: [release/](release/).
@@ -99,7 +99,7 @@ Day 1-3 observations:
 - **Result.** 36 fixes were made by hand: all 26 tier-1 fixes (13 Wikidata, 12 OpenStreetMap, 1 Wikipedia) and 10 from tier 2 (6 VDC items with a wrong palika class, 4 Wikipedia types). Two more came later, from the new Nepali-name check (see Learned matching below): Bishrampur's OSM name tags (added to the plan) and Mahalaxmi's (a tier-2 item). All 38 are confirmed live. On a full re-download and re-run, high-confidence errors fell from 111 to 81 and local levels with an error from 101 to 75; the 6 VDC fixes will show up on the next run, once the Wikidata Query Service catches up. 10 tier-2 items are left for review (merges, and values that need research). See [fixes/BEFORE_AFTER.md](fixes/BEFORE_AFTER.md).
 - **Release.** `python -m src.release.build` writes [release/](release/): `palikas.csv`, `findings.csv`, a Frictionless `datapackage.json` giving each column's source and licence, and a data card. Because it contains OSM-derived data, the release is under ODbL 1.0, with attribution to all sources (see below).
 
-Raw downloads and parsed tables are not committed (`data/raw/`, `data/interim/` are git-ignored); recreate them with `run_day1.py` and `run_day2.py`. The scripts send a descriptive User-Agent and rate-limit their requests. Wikidata edits are made by hand with references; OpenStreetMap is never edited automatically.
+Raw downloads and parsed tables are not committed (`data/raw/`, `data/interim/` are git-ignored); recreate them with `run_day1.py` and `run_day2.py`. The scripts send a descriptive User-Agent and rate-limit their requests. Wikidata edits are made by hand, with a reference where the register supports the value; OpenStreetMap is never edited automatically.
 
 ## Learned matching (machine learning check on the linker)
 `python -m src.match.learned` re-does the OSM boundary <-> Wikidata item matching as a classifier and measures how well that works, without hand labelling. Results: [report/ML_MATCHING.md](report/ML_MATCHING.md).

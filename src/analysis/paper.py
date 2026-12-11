@@ -170,8 +170,8 @@ def blocks(N: dict) -> list[tuple]:
         ("fig", FIGS / "fig3_rq3.png", "Figure 3. Causes of the high-confidence disagreements (errors, out-of-date "
                                         "values and spelling variants), by source.", (0.72, 4.6)),
         ("h2", "From audit to fixes"),
-        ("p", f"I turned the high-confidence errors into a fix plan and made {N['fixes']} edits by hand, each with a "
-              f"reference: {fb.get('wikidata', 0)} on Wikidata, {fb.get('osm', 0)} on OSM and "
+        ("p", f"I turned the high-confidence errors into a fix plan and made {N['fixes']} edits by hand, each logged "
+              f"with a link to the edit (10 cite the official register): {fb.get('wikidata', 0)} on Wikidata, {fb.get('osm', 0)} on OSM and "
               f"{fb.get('wikipedia', 0)} on Wikipedia. A script confirms each edit on the live sites and logs a link "
               "to it. Two findings came out of this step:"),
         ("li", "<b>Vandalism.</b> The Wikidata item for Gaur municipality had been rewritten on 2 October 2026 as an "
